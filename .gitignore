@@ -1,0 +1,10 @@
+### `.gitignore`
+
+```
+__pycache__/
+*.pyc
+.env
+metadata.db
+/chromadb/
+.DS_Store
+venv/

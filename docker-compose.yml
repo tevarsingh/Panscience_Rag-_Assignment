@@ -1,0 +1,38 @@
+
+### `docker-compose.yml`
+
+```yaml
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: rag_app
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      - chroma
+    networks:
+      - rag_net
+
+  chroma:
+    image: chromadb/chroma:0.6.3
+    container_name: chroma_db
+    environment:
+      - IS_PERSISTENT=TRUE
+      - PERSIST_DIRECTORY=/chroma/chroma
+      - ANONYMIZED_TELEMETRY=FALSE
+    volumes:
+      - ./chromadb:/chroma/chroma
+    ports:
+      - "8000:8000"
+    networks:
+      - rag_net
+
+networks:
+  rag_net:
+    driver: bridge
+```
